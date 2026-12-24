@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light-blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Оперативний журнал ГПЦС — Рівненська обл.</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <template id="po-emblem-tpl">
+    <span class="po-emblem" aria-label="Поліція охорони">
+      <span class="po-emblem-row">
+        <svg viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 3L60 13V34C60 51.5 47.9 63.6 32 69C16.1 63.6 4 51.5 4 34V13L32 3Z" fill="var(--emblem-shield-bg)" stroke="var(--emblem-stroke)" stroke-width="4"/>
+          <polygon points="32,12 37,24 50,21 41,31 52,39 39,40 42,53 32,45 22,53 25,40 12,39 23,31 14,21 27,24" fill="var(--emblem-star)"/>
+          <path d="M23 24H41V39C41 44.5 36.8 48 32 48C27.2 48 23 44.5 23 39V24Z" fill="#0f172a" stroke="#eab308" stroke-width="2.2"/>
+          <path d="M32 27V44M27 31V37C27 39.2 29.2 41 32 41C34.8 41 37 39.2 37 37V31" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="po-wordmark">
+          <span class="top-w">ПОЛІЦІЯ</span>
+          <span class="bot-w">ОХОРОНИ</span>
+        </span>
+      </span>
+    </span>
+  </template>
+
+  <template id="table-icon-tpl">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <line x1="3" y1="10" x2="21" y2="10" />
+      <line x1="3" y1="15" x2="21" y2="15" />
+      <line x1="9" y1="4" x2="9" y2="20" />
+      <line x1="15" y1="4" x2="15" y2="20" />
+    </svg>
+  </template>
+
+  <section id="login-screen" class="login-wrap">
+    <div class="login-card">
+      <div class="login-hero">
+        <div id="login-emblem-slot"></div>
+        <h1 class="login-title">ГПЦС • Рівненська обл.</h1>
+        <p class="login-sub">Оперативний журнал спрацювань та викликів</p>
+      </div>
+      <form id="login-form">
+        <div class="field">
+          <label for="login-user">Логін</label>
+          <input id="login-user" type="text" placeholder="Логін" required />
+        </div>
+        <div class="field">
+          <label for="login-pass">Пароль</label>
+          <input id="login-pass" type="password" placeholder="Пароль" required />
+        </div>
+        <label class="remember-row">
+          <input type="checkbox" id="remember-me" checked />
+          <span>Запам'ятати</span>
+        </label>
+        <div id="login-error" class="alert-error" hidden></div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">Увійти</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-group">
+        <span id="header-emblem-slot"></span>
+        <span class="brand">ГПЦС • Журнал</span>
+        <span id="role-tag" class="role-tag"></span>
+        <nav id="nav-bar" class="nav-bar"></nav>
+      </div>
+      <div class="topbar-group">
+        <input type="file" id="db-file-input" accept=".csv,.tsv,.txt,.json" hidden />
+        <button type="button" id="load-db-btn" class="btn btn-ghost btn-sm">Додати</button>
+        <span id="obj-count-badge" class="muted">Об'єктів: 0</span>
+        <div class="theme-switcher">
+          <button type="button" class="theme-btn" data-theme-val="light-blue">Світло-синя</button>
+          <button type="button" class="theme-btn" data-theme-val="dark-blue">Темно-синя</button>
+        </div>
+        <span id="user-caption" class="user-caption"></span>
+        <button type="button" id="pwd-btn" class="btn btn-ghost btn-sm">Пароль</button>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Вийти</button>
+      </div>
+    </header>
+    <div id="workspace-layout" class="workspace-layout">
+      <main id="main-content" class="main-content"></main>
+    </div>
+  </div>
+
+  <div id="obj-detail-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="obj-modal-title" class="card-title">Картка об'єкта</h3>
+        <button type="button" id="close-obj-modal" class="modal-close-x" title="Закрити" aria-label="Закрити">✕</button>
+      </div>
+      <div id="obj-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script src="/autofill-bind.js"></script>
+</body>
+</html>
